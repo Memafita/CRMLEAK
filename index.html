@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Leak Stop CRM: CRM comercial offline-first com autenticação segura, Supabase e Netlify.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Leak Stop CRM</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--surface:#0d1726;--surface2:#121f33;--surface3:#16263d;--line:#263954;--text:#f8fbff;--soft:#d7e2f1;--muted:#91a3bb;--green:#22c55e;--blue:#38bdf8;--yellow:#f59e0b;--red:#ef4444;--purple:#a78bfa;--radius:18px;--shadow:0 22px 70px rgba(0,0,0,.38);--safe:env(safe-area-inset-bottom,0px)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 0 0,rgba(34,197,94,.16),transparent 26rem),radial-gradient(circle at 100% 0,rgba(56,189,248,.13),transparent 24rem),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit}a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:18px 14px calc(24px + var(--safe))}.hero{border:1px solid rgba(148,163,184,.18);border-radius:26px;background:linear-gradient(135deg,rgba(13,23,38,.96),rgba(8,19,35,.94));box-shadow:var(--shadow);padding:22px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;inset:auto -20% -48% 25%;height:210px;background:linear-gradient(90deg,transparent,rgba(34,197,94,.17),rgba(56,189,248,.17));filter:blur(20px);transform:rotate(-7deg)}.hero-grid{position:relative;z-index:1;display:grid;gap:16px}.brand{display:flex;gap:13px;align-items:flex-start}.mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--blue));color:#031018;font-size:27px;font-weight:950;box-shadow:0 16px 40px rgba(34,197,94,.24)}h1{font-size:clamp(1.65rem,5.5vw,2.45rem);line-height:1.02;margin:0;letter-spacing:-.045em}.sub{margin:8px 0 0;color:var(--muted);font-size:1rem;line-height:1.45}.hero-actions,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;border:1px solid rgba(148,163,184,.18);background:rgba(2,6,23,.36);padding:8px 12px;border-radius:999px;color:var(--soft);font-weight:850;font-size:.84rem}.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(245,158,11,.13)}.dot.ok{background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.13)}.dot.err{background:var(--red);box-shadow:0 0 0 4px rgba(239,68,68,.13)}.btn{border:1px solid rgba(148,163,184,.18);background:var(--surface3);color:var(--text);border-radius:13px;min-height:42px;padding:10px 14px;font-weight:900;display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;transition:.16s}.btn:hover{border-color:rgba(56,189,248,.55)}.btn:active{transform:scale(.985)}.btn:disabled{cursor:not-allowed;opacity:.58;transform:none}.btn-primary{background:linear-gradient(135deg,var(--green),var(--blue));color:#031018;border-color:transparent}.btn-danger{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.35);color:#fecaca}.btn-small{min-height:34px;border-radius:11px;padding:7px 10px;font-size:.82rem}.btn-full{width:100%}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.metric{border:1px solid rgba(148,163,184,.16);background:rgba(13,23,38,.78);border-radius:var(--radius);padding:16px;min-height:108px}.metric strong{display:block;font-size:clamp(1.65rem,6vw,2.22rem);letter-spacing:-.045em;line-height:1;background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}.metric span{display:block;margin-top:8px;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;font-weight:900}.tabs{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0;padding:6px;border:1px solid rgba(148,163,184,.15);border-radius:18px;background:rgba(13,23,38,.90);backdrop-filter:blur(12px)}.tab{border:0;background:transparent;color:var(--muted);border-radius:13px;min-height:42px;font-weight:950;font-size:.82rem;white-space:nowrap;cursor:pointer}.tab[aria-selected=true]{background:linear-gradient(135deg,var(--green),var(--blue));color:#031018}.panel{border:1px solid rgba(148,163,184,.16);border-radius:var(--radius);background:rgba(13,23,38,.86);padding:16px;box-shadow:0 14px 44px rgba(0,0,0,.18);margin-bottom:14px}.tabpanel{display:none}.tabpanel.active{display:block;animation:fade .18s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.head h2{font-size:1.08rem;letter-spacing:-.02em;margin:0}.head p{margin:5px 0 0;color:var(--muted);line-height:1.45;font-size:.88rem}.form{display:grid;grid-template-columns:1fr;gap:12px}.field{display:grid;gap:7px}.field label{color:var(--soft);font-weight:900;font-size:.84rem}input,select,textarea{width:100%;background:rgba(2,6,23,.58);color:var(--text);border:1px solid rgba(148,163,184,.2);border-radius:13px;min-height:46px;padding:12px 13px;outline:none}textarea{min-height:92px;resize:vertical;line-height:1.45}input::placeholder,textarea::placeholder{color:rgba(215,226,241,.43)}input:focus,select:focus,textarea:focus{border-color:rgba(56,189,248,.75);box-shadow:0 0 0 4px rgba(56,189,248,.10)}.notice{padding:12px;border-radius:14px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.18);color:var(--soft);line-height:1.45;font-size:.85rem}.warn{background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.22)}.toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}.chips{display:flex;gap:7px;overflow:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{border:1px solid rgba(148,163,184,.18);background:rgba(2,6,23,.38);color:var(--muted);border-radius:999px;min-height:36px;padding:8px 12px;white-space:nowrap;font-size:.82rem;font-weight:950;cursor:pointer}.chip.active{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.38);color:#bbf7d0}.lead-list{display:grid;gap:10px}.lead{border:1px solid rgba(148,163,184,.14);border-radius:17px;background:rgba(2,6,23,.35);padding:14px}.lead-top{display:grid;grid-template-columns:1fr;gap:10px}.lead h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}.meta{margin:5px 0 0;color:var(--muted);font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}.notes{margin:10px 0 0;color:var(--soft);font-size:.9rem;line-height:1.45;white-space:pre-wrap}.lead-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.empty{border:1px dashed rgba(148,163,184,.24);border-radius:var(--radius);padding:28px 16px;text-align:center;color:var(--muted);background:rgba(2,6,23,.22)}.empty strong{display:block;color:var(--text);margin-bottom:6px}.cards{display:grid;grid-template-columns:1fr;gap:12px}.card{border:1px solid rgba(148,163,184,.14);border-radius:17px;background:rgba(2,6,23,.34);padding:14px}.card h3{margin:0 0 8px;font-size:1rem}.card p{margin:0;color:var(--soft);line-height:1.55;font-size:.91rem;white-space:pre-wrap}.card .btn{margin-top:12px}.check{list-style:none;padding:0;margin:0;display:grid;gap:9px}.check li{display:flex;gap:10px;color:var(--soft);line-height:1.45;font-size:.9rem}.check li:before{content:"✓";font-weight:950;color:var(--green)}.modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.74);z-index:50}.modal-backdrop.active{display:flex}.modal{width:min(100%,460px);border:1px solid rgba(148,163,184,.18);border-radius:22px;background:#111d2f;box-shadow:var(--shadow);padding:18px}.modal h2{margin:0;font-size:1.22rem}.modal p{margin:6px 0 14px;color:var(--muted);line-height:1.45;font-size:.9rem}.footer{text-align:center;color:rgba(215,226,241,.58);font-size:.78rem;line-height:1.55;margin-top:18px}.footer a{color:#9be8ff}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.toast{position:fixed;left:50%;bottom:calc(18px + var(--safe));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:99;max-width:min(92vw,520px);border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,var(--green),var(--blue));color:#031018;font-weight:950;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.38);transition:.18s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(min-width:760px){.wrap{padding:28px 18px 44px}.hero-grid{grid-template-columns:1fr auto;align-items:center}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.form{grid-template-columns:1.35fr 1fr}.wide{grid-column:1/-1}.toolbar{grid-template-columns:1fr auto;align-items:center}.lead-top{grid-template-columns:1fr 190px;align-items:start}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:390px){.btn{width:100%}.hero-actions .btn,.lead-actions .btn{width:auto}.tab{font-size:.74rem}.brand{gap:10px}.mark{width:42px;height:42px;font-size:24px}.pill{font-size:.78rem}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-grid">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">↗</div>
+          <div>
+            <h1>Leak Stop CRM</h1>
+            <p class="sub">CRM comercial offline-first com autenticação via cookie seguro, sincronização Supabase e dados reais inseridos pelo usuário.</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <span class="pill" id="statusPill"><span class="dot" id="statusDot"></span><span id="statusText">Inicializando...</span></span>
+          <button class="btn" id="loginBtn" type="button">Entrar</button>
+          <button class="btn btn-primary" id="syncBtn" type="button">↻ Sync</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="metrics" aria-label="Indicadores">
+      <article class="metric"><strong id="mActive">0</strong><span>Leads ativos</span></article>
+      <article class="metric"><strong id="mContacted">0</strong><span>Contatados</span></article>
+      <article class="metric"><strong id="mWon">0</strong><span>Clientes ganhos</span></article>
+      <article class="metric"><strong id="mRevenue">R$ 0,00</strong><span>Receita prevista</span></article>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button class="tab" role="tab" type="button" aria-selected="true" data-tab="leads">📋 Leads</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-tab="scripts">💬 Scripts</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-tab="sites">🌐 Sites</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" data-tab="operacao">✅ Operação</button>
+    </nav>
+
+    <main>
+      <section id="tab-leads" class="tabpanel active" role="tabpanel">
+        <article class="panel">
+          <div class="head"><div><h2 id="formTitle">Adicionar lead</h2><p>Registre somente informações necessárias para acompanhamento comercial.</p></div></div>
+          <form id="leadForm" novalidate>
+            <div class="form">
+              <div class="field"><label for="organization">Nome do negócio *</label><input id="organization" name="organization" required maxlength="140" autocomplete="organization" placeholder="Ex.: Clínica Boa Saúde"></div>
+              <div class="field"><label for="contactName">Contato responsável</label><input id="contactName" name="contactName" maxlength="120" autocomplete="name" placeholder="Nome do contato, se houver"></div>
+              <div class="field"><label for="phone">WhatsApp / telefone</label><input id="phone" name="phone" maxlength="40" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"></div>
+              <div class="field"><label for="email">E-mail</label><input id="email" name="email" maxlength="160" inputmode="email" autocomplete="email" placeholder="contato@empresa.com.br"></div>
+              <div class="field"><label for="segment">Segmento</label><select id="segment" name="segment"><option value="restaurant">Restaurante / alimentação</option><option value="beauty">Beleza / estética</option><option value="health">Saúde / clínica</option><option value="pet">Pet shop / veterinário</option><option value="fitness">Academia / fitness</option><option value="retail">Varejo / loja</option><option value="services">Serviços locais</option><option value="other">Outro</option></select></div>
+              <div class="field"><label for="source">Origem</label><select id="source" name="source"><option value="google_maps">Google Maps</option><option value="instagram">Instagram</option><option value="referral">Indicação</option><option value="website">Site</option><option value="event">Evento / networking</option><option value="other">Outro</option></select></div>
+              <div class="field"><label for="estimatedValue">Valor estimado ou fechado (R$)</label><input id="estimatedValue" name="estimatedValue" type="number" min="0" max="9999999" step="0.01" inputmode="decimal" placeholder="0,00"></div>
+              <div class="field"><label for="status">Status</label><select id="status" name="status"><option value="new">Novo</option><option value="contacted">Contatado</option><option value="qualified">Qualificado</option><option value="proposal">Proposta enviada</option><option value="won">Cliente ganho</option><option value="lost">Perdido</option></select></div>
+              <div class="field wide"><label for="notes">Observações</label><textarea id="notes" name="notes" maxlength="1600" placeholder="Ex.: pediu proposta; prefere contato à tarde; precisa de site institucional."></textarea></div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn btn-primary" id="saveBtn" type="submit">Salvar lead</button>
+              <button class="btn" id="cancelEdit" type="button" hidden>Cancelar edição</button>
+              <button class="btn" id="csvBtn" type="button">⬇ CSV</button>
+            </div>
+          </form>
+          <div class="notice warn" style="margin-top:12px">Os dados são salvos localmente para uso offline e sincronizados quando houver sessão autenticada. Não registre senhas, dados bancários ou informações sensíveis em observações.</div>
+        </article>
+
+        <article class="panel">
+          <div class="head"><div><h2>Pipeline</h2><p>Pesquise, filtre, edite status e abra WhatsApp quando houver telefone válido.</p></div></div>
+          <div class="toolbar">
+            <div class="field"><label class="sr" for="search">Pesquisar</label><input id="search" type="search" autocomplete="off" placeholder="Pesquisar por nome, telefone, e-mail, segmento ou nota..."></div>
+            <div class="chips" aria-label="Filtros"><button class="chip active" type="button" data-filter="all">Todos</button><button class="chip" type="button" data-filter="new">Novos</button><button class="chip" type="button" data-filter="contacted">Contatados</button><button class="chip" type="button" data-filter="qualified">Qualificados</button><button class="chip" type="button" data-filter="proposal">Propostas</button><button class="chip" type="button" data-filter="won">Ganhos</button><button class="chip" type="button" data-filter="lost">Perdidos</button></div>
+          </div>
+          <div class="lead-list" id="leadList" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <section id="tab-scripts" class="tabpanel" role="tabpanel">
+        <article class="panel"><div class="head"><div><h2>Modelos de mensagem</h2><p>Modelos genéricos para personalização. Não são dados reais e não devem ser enviados sem revisão humana.</p></div></div><div class="cards" id="scriptsGrid"></div></article>
+      </section>
+
+      <section id="tab-sites" class="tabpanel" role="tabpanel">
+        <article class="panel"><div class="head"><div><h2>Checklist para proposta de site</h2><p>Use como roteiro objetivo para levantar escopo real antes de enviar proposta.</p></div></div>
+          <div class="cards">
+            <div class="card"><h3>Briefing mínimo</h3><ul class="check"><li>Nome legal/comercial, segmento, endereço, horário e canais oficiais.</li><li>Objetivo principal: WhatsApp, cardápio, agendamento, catálogo ou credibilidade.</li><li>Serviços/produtos principais, diferenciais verificáveis e restrições legais.</li><li>Logo, fotos autorizadas, textos aprovados e responsável pela validação.</li></ul></div>
+            <div class="card"><h3>Escopo fechado</h3><ul class="check"><li>Definir páginas/seções, prazo, valor e forma de pagamento.</li><li>Registrar o que está fora do escopo para evitar divergência.</li><li>Combinar quantidade de revisões e custo de alterações extras.</li><li>Publicar com HTTPS, responsivo e com backup do conteúdo entregue.</li></ul></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="tab-operacao" class="tabpanel" role="tabpanel">
+        <article class="panel"><div class="head"><div><h2>Critérios técnicos implementados</h2><p>Resumo auditável para revisão de engenharia.</p></div></div>
+          <div class="cards">
+            <div class="card"><h3>Segurança</h3><ul class="check"><li>Sem token administrativo no frontend.</li><li>Sessão por cookie HttpOnly, Secure e SameSite=Strict.</li><li>Service key do Supabase usada somente na função Netlify.</li><li>Headers de segurança e CSP configurados no Netlify.</li></ul></div>
+            <div class="card"><h3>Dados</h3><ul class="check"><li>Sem leads fictícios ou métricas inventadas.</li><li>Indicadores calculados somente a partir dos registros do usuário.</li><li>Exclusão sincronizada por tombstone para evitar retorno de dados apagados.</li><li>Exportação CSV local para auditoria operacional.</li></ul></div>
+            <div class="card"><h3>Qualidade</h3><ul class="check"><li>Entrada validada no frontend e normalizada no backend.</li><li>Saída HTML escapada para reduzir risco de XSS.</li><li>Modo offline-first com tentativa de sincronização posterior.</li><li>Sem CDN, sem bibliotecas externas e sem scripts de terceiros.</li></ul></div>
+            <div class="card"><h3>Limites do MVP</h3><ul class="check"><li>Esta versão é single-workspace/admin.</li><li>Para SaaS multiempresa, adicionar usuários, papéis e auditoria por pessoa.</li><li>Dados locais do navegador dependem da segurança do dispositivo.</li><li>Backups e política de retenção devem ser definidos pela operação.</li></ul></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <p class="footer">Leak Stop CRM • Dados reais inseridos pelo usuário, sem base demonstrativa.<br><a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a></p>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal">
+      <h2 id="loginTitle">Entrar no CRM</h2>
+      <p>Use o e-mail e a senha configurados nas variáveis de ambiente do Netlify. A senha não é salva no navegador.</p>
+      <form id="loginForm">
+        <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" name="email" type="email" autocomplete="username" required placeholder="admin@empresa.com"></div>
+        <div class="field" style="margin-top:10px"><label for="loginPassword">Senha</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required></div>
+        <div class="row" style="margin-top:14px"><button class="btn btn-primary" type="submit">Entrar</button><button class="btn" id="closeLogin" type="button">Fechar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (()=>{'use strict';
+    const KEYS={leads:'leakstop.crm.leads.v3',deleted:'leakstop.crm.deleted.v3'};
+    const STATUS={new:'Novo',contacted:'Contatado',qualified:'Qualificado',proposal:'Proposta enviada',won:'Cliente ganho',lost:'Perdido'};
+    const SEG={restaurant:'Restaurante / alimentação',beauty:'Beleza / estética',health:'Saúde / clínica',pet:'Pet shop / veterinário',fitness:'Academia / fitness',retail:'Varejo / loja',services:'Serviços locais',other:'Outro'};
+    const SRC={google_maps:'Google Maps',instagram:'Instagram',referral:'Indicação',website:'Site',event:'Evento / networking',other:'Outro'};
+    const SCRIPTS=[
+      ['Primeiro contato consultivo','Oi, tudo bem? Encontrei a empresa de vocês e estou entrando em contato porque trabalho com melhoria de presença digital e organização comercial para negócios locais. Posso enviar uma análise objetiva com pontos de melhoria e próximos passos possíveis?'],
+      ['Follow-up respeitoso','Oi! Estou retomando meu contato anterior. Se não for prioridade agora, sem problema. Caso faça sentido, posso te enviar um diagnóstico curto, sem compromisso, para avaliar oportunidades de captação de contatos.'],
+      ['Agendamento de diagnóstico','Para evitar uma proposta genérica, preciso entender o objetivo principal: mais mensagens no WhatsApp, mais agendamentos, melhoria do site, catálogo ou organização de leads. Podemos conversar por 10 minutos?'],
+      ['Envio de proposta','Com base no que foi informado, preparei uma proposta com escopo, prazo, entregáveis, valor e critérios de revisão. Se estiver de acordo, eu envio os próximos passos para aprovação.'],
+      ['Pós-venda','Obrigado pela confiança. Vou registrar os pontos combinados e manter você atualizado sobre a entrega. Se precisar ajustar alguma informação, me envie por aqui para centralizarmos o histórico.']
+    ];
+    const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+    let leads=readJSON(KEYS.leads,[]).map(normalizeLead).filter(Boolean);
+    let deleted=readJSON(KEYS.deleted,[]).map(normalizeDeleted).filter(Boolean);
+    let filter='all'; let editingId=null; let authenticated=false; let syncTimer=null; let busy=false;
+    document.addEventListener('DOMContentLoaded',init);
+    function init(){bind();renderScripts();renderAll();setStatus('Verificando sessão...','warn');checkSession();}
+    function bind(){
+      $('#leadForm').addEventListener('submit',saveLead); $('#cancelEdit').addEventListener('click',resetForm); $('#csvBtn').addEventListener('click',exportCSV);
+      $('#search').addEventListener('input',renderLeads); $('#loginBtn').addEventListener('click',loginButton); $('#syncBtn').addEventListener('click',syncNow);
+      $('#loginForm').addEventListener('submit',login); $('#closeLogin').addEventListener('click',closeLogin); $('#loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeLogin();});
+      $$('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab))); $$('.chip').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+      $('#leadList').addEventListener('click',leadClick); $('#leadList').addEventListener('change',leadChange);
+      document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]'); if(!b)return; const el=document.getElementById(b.dataset.copy); if(el)copyText(el.textContent.trim());});
+    }
+    async function checkSession(){try{const r=await api('/api/session',{method:'GET'}); authenticated=Boolean(r.authenticated); updateAuthUi(); if(authenticated){setStatus('Sessão ativa','ok'); syncNow();}else{setStatus('Offline local — faça login para sincronizar','warn');}}catch{authenticated=false;updateAuthUi();setStatus('Offline local — faça login para sincronizar','warn');}}
+    async function login(e){e.preventDefault(); const els=e.currentTarget.elements; const email=clean(els.email.value,160); const password=String(els.password.value||''); if(!email||!password){toast('Informe e-mail e senha.');return;} busy=true;try{await api('/api/login',{method:'POST',body:{email,password}}); els.password.value=''; closeLogin(); authenticated=true; updateAuthUi(); toast('Sessão iniciada.'); setStatus('Sessão ativa','ok'); syncNow();}catch(err){toast(err.message==='invalid_credentials'?'Credenciais inválidas.':'Não foi possível entrar.');}finally{busy=false;}}
+    async function logout(){try{await api('/api/logout',{method:'POST',body:{}});}catch{} authenticated=false; updateAuthUi(); setStatus('Offline local — faça login para sincronizar','warn'); toast('Sessão encerrada.');}
+    function loginButton(){authenticated?logout():openLogin();}
+    function openLogin(){$('#loginModal').classList.add('active');setTimeout(()=>$('#loginEmail').focus(),60)} function closeLogin(){$('#loginModal').classList.remove('active')}
+    function updateAuthUi(){$('#loginBtn').textContent=authenticated?'Sair':'Entrar'}
+    function saveLead(e){e.preventDefault(); const els=e.currentTarget.elements; const organization=clean(els.organization.value,140); if(!organization){toast('Informe o nome do negócio.'); $('#organization').focus(); return;} const now=new Date().toISOString(); const old=editingId?leads.find(x=>x.id===editingId):null; const lead={id:old?old.id:createId(),organization,contactName:clean(els.contactName.value,120),phone:clean(els.phone.value,40),email:validEmail(els.email.value),segment:key(els.segment.value,SEG,'other'),source:key(els.source.value,SRC,'other'),status:key(els.status.value,STATUS,'new'),estimatedValue:money(els.estimatedValue.value),notes:clean(els.notes.value,1600),createdAt:old?old.createdAt:now,updatedAt:now}; if(els.email.value&&!lead.email){toast('E-mail inválido.'); $('#email').focus(); return;} if(old){leads=leads.map(x=>x.id===old.id?lead:x);toast('Lead atualizado.')}else{leads.unshift(lead);toast('Lead salvo.')} resetForm();persistRenderSync();}
+    function resetForm(){editingId=null;$('#leadForm').reset();$('#segment').value='restaurant';$('#source').value='google_maps';$('#status').value='new';$('#formTitle').textContent='Adicionar lead';$('#saveBtn').textContent='Salvar lead';$('#cancelEdit').hidden=true;}
+    function leadClick(e){const b=e.target.closest('[data-act]'); if(!b)return; const lead=leads.find(x=>x.id===b.dataset.id); if(!lead)return; if(b.dataset.act==='edit')editLead(lead); if(b.dataset.act==='delete')deleteLead(lead); if(b.dataset.act==='whatsapp')openWhatsApp(lead);}
+    function leadChange(e){const s=e.target.closest('[data-act="status"]'); if(!s)return; const lead=leads.find(x=>x.id===s.dataset.id); if(!lead)return; lead.status=key(s.value,STATUS,'new'); lead.updatedAt=new Date().toISOString(); persistRenderSync(); toast('Status atualizado.');}
+    function editLead(lead){editingId=lead.id;$('#formTitle').textContent='Editar lead';$('#saveBtn').textContent='Atualizar lead';$('#cancelEdit').hidden=false;$('#organization').value=lead.organization;$('#contactName').value=lead.contactName;$('#phone').value=lead.phone;$('#email').value=lead.email;$('#segment').value=lead.segment;$('#source').value=lead.source;$('#status').value=lead.status;$('#estimatedValue').value=lead.estimatedValue?String(lead.estimatedValue):'';$('#notes').value=lead.notes;scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#organization').focus(),250);}
+    function deleteLead(lead){if(!confirm('Excluir "'+lead.organization+'"?'))return; const deletedAt=new Date().toISOString(); leads=leads.filter(x=>x.id!==lead.id); deleted=upsertDeleted(deleted,{id:lead.id,deletedAt}); persistRenderSync(); toast('Lead excluído.');}
+    function setFilter(f){filter=f;$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));renderLeads();}
+    function switchTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));$$('.tabpanel').forEach(p=>p.classList.remove('active'));$('#tab-'+t).classList.add('active');}
+    function renderAll(){renderMetrics();renderLeads();}
+    function renderMetrics(){const active=leads.filter(x=>x.status!=='lost');$('#mActive').textContent=active.length;$('#mContacted').textContent=leads.filter(x=>['contacted','qualified','proposal','won'].includes(x.status)).length;$('#mWon').textContent=leads.filter(x=>x.status==='won').length;$('#mRevenue').textContent=brl(leads.filter(x=>x.status==='won').reduce((s,x)=>s+Number(x.estimatedValue||0),0));}
+    function renderLeads(){const q=clean($('#search').value,180).toLowerCase(); const arr=leads.filter(x=>filter==='all'||x.status===filter).filter(x=>!q||[x.organization,x.contactName,x.phone,x.email,x.notes,SEG[x.segment],SRC[x.source],STATUS[x.status]].join(' ').toLowerCase().includes(q)).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt)); const list=$('#leadList'); if(!arr.length){list.innerHTML='<div class="empty"><strong>Nenhum lead encontrado.</strong><span>Adicione um lead ou ajuste o filtro.</span></div>';return;} list.innerHTML=arr.map(renderLeadCard).join('');}
+    function renderLeadCard(x){const opts=Object.entries(STATUS).map(([k,v])=>'<option value="'+k+'" '+(x.status===k?'selected':'')+'>'+escapeHTML(v)+'</option>').join(''); const contact=x.contactName?' • '+escapeHTML(x.contactName):''; const phone=x.phone?' • '+escapeHTML(x.phone):''; const email=x.email?' • '+escapeHTML(x.email):''; return '<article class="lead"><div class="lead-top"><div><h3>'+escapeHTML(x.organization)+'</h3><p class="meta">'+escapeHTML(SEG[x.segment]||'Outro')+' • '+escapeHTML(SRC[x.source]||'Outro')+contact+phone+email+'<br>Atualizado em '+escapeHTML(formatDate(x.updatedAt))+(x.estimatedValue?' • '+escapeHTML(brl(x.estimatedValue)):'')+'</p>'+(x.notes?'<p class="notes">'+escapeHTML(x.notes)+'</p>':'')+'</div><div class="field"><label class="sr" for="st-'+escapeHTML(x.id)+'">Status</label><select id="st-'+escapeHTML(x.id)+'" data-act="status" data-id="'+escapeHTML(x.id)+'">'+opts+'</select></div></div><div class="lead-actions"><button class="btn btn-primary btn-small" type="button" data-act="whatsapp" data-id="'+escapeHTML(x.id)+'">WhatsApp</button><button class="btn btn-small" type="button" data-act="edit" data-id="'+escapeHTML(x.id)+'">Editar</button><button class="btn btn-danger btn-small" type="button" data-act="delete" data-id="'+escapeHTML(x.id)+'">Excluir</button></div></article>';}
+    function renderScripts(){$('#scriptsGrid').innerHTML=SCRIPTS.map((s,i)=>'<article class="card"><h3>'+escapeHTML(s[0])+'</h3><p id="script'+i+'">'+escapeHTML(s[1])+'</p><button class="btn btn-primary btn-small" type="button" data-copy="script'+i+'">Copiar</button></article>').join('');}
+    function persistRenderSync(){persist();renderAll();scheduleSync();}
+    function persist(){writeJSON(KEYS.leads,leads); writeJSON(KEYS.deleted,pruneDeleted(deleted));}
+    function scheduleSync(){if(!authenticated){setStatus('Salvo localmente — login necessário para sync','warn');return;} clearTimeout(syncTimer); setStatus('Alterações aguardando sync','warn'); syncTimer=setTimeout(syncNow,1200);}
+    async function syncNow(){if(busy)return; if(!authenticated){openLogin();toast('Entre para sincronizar.');return;} busy=true; $('#syncBtn').disabled=true; setStatus('Sincronizando...','warn'); try{const payload=await api('/api/sync',{method:'POST',body:{leads,deleted}}); mergeServer(payload.leads||[],payload.deleted||[]); persist(); renderAll(); setStatus('Sincronizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),'ok');}catch(err){if(err.message==='not_authenticated'){authenticated=false;updateAuthUi();setStatus('Sessão expirada — entre novamente','err');}else{setStatus('Offline — dados salvos localmente','err');}}finally{busy=false;$('#syncBtn').disabled=false;}}
+    function mergeServer(serverLeadsRaw,serverDeletedRaw){const serverLeads=serverLeadsRaw.map(normalizeLead).filter(Boolean); const serverDeleted=serverDeletedRaw.map(normalizeDeleted).filter(Boolean); const delMap=new Map(deleted.map(x=>[x.id,x.deletedAt])); serverDeleted.forEach(x=>{const cur=delMap.get(x.id); if(!cur||new Date(x.deletedAt)>new Date(cur))delMap.set(x.id,x.deletedAt);}); const map=new Map(leads.map(x=>[x.id,x])); serverLeads.forEach(s=>{const deletedAt=delMap.get(s.id); if(deletedAt&&new Date(deletedAt)>=new Date(s.updatedAt))return; const local=map.get(s.id); if(!local||new Date(s.updatedAt)>=new Date(local.updatedAt))map.set(s.id,s);}); delMap.forEach((deletedAt,id)=>{const lead=map.get(id); if(lead&&new Date(deletedAt)>=new Date(lead.updatedAt))map.delete(id);}); leads=[...map.values()].sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt)); deleted=pruneDeleted([...delMap.entries()].map(([id,deletedAt])=>({id,deletedAt})));}
+    async function api(url,{method='GET',body}={}){const options={method,credentials:'same-origin',headers:{}}; if(body!==undefined){options.headers['Content-Type']='application/json'; options.body=JSON.stringify(body);} const response=await fetch(url,options); const payload=await response.json().catch(()=>({})); if(!response.ok||payload.ok===false){throw new Error(payload.error||('http_'+response.status));} return payload;}
+    function openWhatsApp(lead){const digits=normalizePhone(lead.phone); if(!digits){toast('Cadastre um telefone válido.');return;} const message='Oi, tudo bem? Falo sobre a '+lead.organization+'. Posso te enviar uma sugestão objetiva para melhorar a captação de contatos pelo digital?'; open('https://wa.me/'+digits+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');}
+    function exportCSV(){if(!leads.length){toast('Nenhum lead para exportar.');return;} const headers=['Negócio','Contato','Telefone','E-mail','Segmento','Origem','Status','Valor','Notas','Criado em','Atualizado em']; const rows=leads.map(x=>[x.organization,x.contactName,x.phone,x.email,SEG[x.segment]||x.segment,SRC[x.source]||x.source,STATUS[x.status]||x.status,String(x.estimatedValue||0).replace('.',','),x.notes,formatDate(x.createdAt),formatDate(x.updatedAt)]); const csv='\uFEFF'+[headers,...rows].map(r=>r.map(csvCell).join(',')).join('\n'); download(csv,'leak-stop-crm-'+new Date().toISOString().slice(0,10)+'.csv','text/csv;charset=utf-8'); toast('CSV exportado.');}
+    function normalizeLead(raw){if(!raw||typeof raw!=='object')return null; const organization=clean(raw.organization||raw.name,140); if(!organization)return null; return{id:cleanId(raw.id)||createId(),organization,contactName:clean(raw.contactName||raw.contact_name,120),phone:clean(raw.phone,40),email:validEmail(raw.email),segment:key(raw.segment,SEG,'other'),source:key(raw.source,SRC,'other'),status:key(raw.status,STATUS,'new'),estimatedValue:money(raw.estimatedValue??raw.estimated_value),notes:clean(raw.notes,1600),createdAt:iso(raw.createdAt||raw.created_at)||new Date().toISOString(),updatedAt:iso(raw.updatedAt||raw.updated_at)||new Date().toISOString()};}
+    function normalizeDeleted(raw){if(!raw||typeof raw!=='object')return null; const id=cleanId(raw.id); const deletedAt=iso(raw.deletedAt||raw.deleted_at); return id&&deletedAt?{id,deletedAt}:null;}
+    function upsertDeleted(list,item){const map=new Map(list.map(x=>[x.id,x.deletedAt])); const cur=map.get(item.id); if(!cur||new Date(item.deletedAt)>=new Date(cur))map.set(item.id,item.deletedAt); return [...map.entries()].map(([id,deletedAt])=>({id,deletedAt}));}
+    function pruneDeleted(list){const cutoff=Date.now()-1000*60*60*24*180; const map=new Map(); list.forEach(x=>{const n=normalizeDeleted(x); if(!n)return; if(new Date(n.deletedAt).getTime()<cutoff)return; const cur=map.get(n.id); if(!cur||new Date(n.deletedAt)>new Date(cur))map.set(n.id,n.deletedAt);}); return [...map.entries()].map(([id,deletedAt])=>({id,deletedAt}));}
+    function readJSON(k,f){try{const v=JSON.parse(localStorage.getItem(k)||'null'); return v==null?f:v;}catch{return f}}
+    function writeJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{toast('Armazenamento local indisponível.')}}
+    function copyText(text){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(text).then(()=>toast('Copiado.')).catch(()=>fallbackCopy(text));else fallbackCopy(text)}
+    function fallbackCopy(text){const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.top='-999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copiado.')}catch{toast('Não foi possível copiar.')}a.remove();}
+    function download(content,name,type){const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1200);}
+    function setStatus(text,level){$('#statusText').textContent=text; $('#statusDot').className='dot '+(level==='ok'?'ok':level==='err'?'err':'');}
+    function createId(){return crypto.randomUUID?'lead_'+crypto.randomUUID():'lead_'+Date.now()+'_'+Math.random().toString(36).slice(2)}
+    function cleanId(v){return String(v??'').trim().replace(/[^a-zA-Z0-9_.:-]/g,'').slice(0,96)}
+    function clean(v,n){return String(v??'').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)}
+    function key(v,d,f){return Object.prototype.hasOwnProperty.call(d,v)?v:f}
+    function validEmail(v){const e=String(v??'').trim().toLowerCase(); if(!e)return''; return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)&&e.length<=160?e:''}
+    function iso(v){const d=new Date(v); return Number.isNaN(d.getTime())?'':d.toISOString()}
+    function money(v){if(typeof v==='number')return Number.isFinite(v)?Math.max(0,Math.min(v,9999999)):0; const n=parseFloat(String(v||'').replace(/[^0-9,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')); return Number.isFinite(n)?Math.max(0,Math.min(n,9999999)):0}
+    function normalizePhone(p){let d=String(p||'').replace(/\D/g,''); if(d.length===10||d.length===11)d='55'+d; return d.length>=12&&d.length<=14?d:''}
+    function brl(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+    function formatDate(v){const d=new Date(v); return Number.isNaN(d.getTime())?'-':d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}
+    function escapeHTML(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+    function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+    function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2500)}
+    if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+  })();
+  </script>
+</body>
+</html>
